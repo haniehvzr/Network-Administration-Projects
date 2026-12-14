@@ -1,0 +1,49 @@
+
+       NETWORK ADMINISTRATION PROJECTS
+             SYSTEM REQUIREMENTS
+
+
+Before running the project scenarios, make sure
+the following requirements are met.
+
+[1] OPERATING SYSTEM
+    - Ubuntu 22.04 LTS or newer
+    - Ubuntu on WSL2 (Windows users)
+
+[2] NETWORK UTILITIES
+    - iproute2
+    - iputils-ping
+    - net-tools
+    - traceroute
+    - mtr-tiny
+    - netcat-openbsd
+    - telnet
+
+[3] NETWORK ANALYSIS
+    - tcpdump
+    - Wireshark
+    - TShark
+    - iperf3
+
+[4] DNS & FIREWALL
+    - dnsutils
+    - ufw
+    - iptables
+
+[5] GENERAL UTILITIES
+    - curl
+    - wget
+    - git
+    - jq
+
+[6] PERMISSIONS
+    - A user account with sudo privileges
+    - Internet access for package installation
+
+[7] IMPORTANT NOTES
+    - All dependencies must be installed manually.
+    - This project does not install any packages.
+    - Some commands require sudo privileges.
+    - Wireshark GUI is optional if TShark is available.
+    - Do not change firewall rules unless required
+      by the scenario.
