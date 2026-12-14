@@ -1,0 +1,26 @@
+# TCPDump Traffic Analysis Report
+
+## Commands
+sudo tcpdump -i eth0 port 80 -w http_capture.pcap -c 100
+sudo tcpdump -i any port 53 -w dns_capture.pcap -c 50
+tcpdump -r http_capture.pcap
+tcpdump -r dns_capture.pcap
+
+## 1. HTTP Traffic (100 packets)
+- There are HTTP GET requests to neverssl.com, google.com and openai.com.
+- neverssl.com answered with 200 OK.
+- google.com answered with 301 Moved Permanently (redirect to www.google.com).
+- 10 TCP connections were tried. 5 were successful and 5 got no answer.
+- All 5 failed connections were to 34.223.124.45 (neverssl.com).
+  The client sent SYN many times but did not receive SYN-ACK.
+
+## 2. DNS Traffic (50 packets)
+- 25 queries and 25 responses, all for google.com (type A).
+- All responses were successful (No error).
+- The average response time was about 4 ms.
+
+## 3. Conclusion
+DNS was working correctly during the test.
+The problem was in the TCP connection: some connections to neverssl.com
+got no answer, so a user could not open the site in those attempts.
+Possible reasons are a network problem, filtering or a problem on the server.

@@ -1,0 +1,39 @@
+# Commands used in this homework
+sudo apt update
+sudo apt install -y traceroute iperf3 net-tools dnsutils telnet ufw zip iputils-ping
+
+# Scenario 1
+ip link show
+ip addr show
+ip route show default
+cat /etc/resolv.conf
+bash test_connectivity.sh
+ss -tln
+ss -tn state established
+sudo ss -tlnp | grep -E ':(80|443) '
+
+# Scenario 2
+sudo tcpdump -i eth0 port 80 -w http_capture.pcap -c 100
+sudo tcpdump -i any port 53 -w dns_capture.pcap -c 50
+wireshark http_capture.pcap
+bash port_check.sh
+
+# Scenario 3
+bash setup_firewall.sh
+bash monitor_suspicious.sh
+
+# Scenario 4
+sudo nano /etc/hosts
+sudo nano /etc/systemd/resolved.conf
+sudo systemctl restart systemd-resolved
+sudo ln -sf /run/systemd/resolve/resolv.conf /etc/resolv.conf
+sudo ip addr add 192.168.1.10/32 dev lo
+ping -c 4 app.local
+nslookup google.com
+ip route show
+sudo traceroute -I 8.8.8.8
+
+# Scenario 5
+netstat -tuln
+netstat -tun
+bash network_performance.sh

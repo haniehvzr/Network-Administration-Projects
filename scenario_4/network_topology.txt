@@ -1,0 +1,46 @@
+# Network Topology
+
+## 1. Current Network Description
+
+The company's network uses a Star Topology.
+
+The network includes:
+
+- 1 Router (Gateway: 192.168.1.1)
+- 1 Switch
+- 3 Servers:
+  - Web Server: 192.168.1.10
+  - Database Server: 192.168.1.11
+  - Cache Server: 192.168.1.12
+- 10 User Computers (192.168.1.100 - 192.168.1.110)
+
+All devices are connected to the central switch. The switch connects to the router to provide internet access.
+
+## 2. Network Diagram
+
+```text
+                    Internet
+                       |
+                   [Router]
+                  192.168.1.1
+                       |
+                    [Switch]
+       ________________|________________
+      |       |        |        |       |
+    [Web]   [DB]    [Cache]   [PC1] ... [PC10]
+     .10     .11      .12      (10 user computers)
+```
+
+## 3. What Happens if the Switch Fails?
+
+If the switch fails, all devices connected to it lose network communication with each other.
+
+The servers become unavailable to users, and computers lose internet access because they cannot communicate with the router.
+
+The network will work again after the switch is repaired or replaced.
+
+The switch is a Single Point of Failure in this topology.
+
+Note: the range 192.168.1.100 - 192.168.1.110 has 11 addresses for 10 computers,
+and 192.168.1.100 is also used as the static IP in question 1.2.
+In a real network we should avoid this IP conflict.

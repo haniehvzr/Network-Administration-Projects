@@ -1,0 +1,24 @@
+$ ss -tln   (TCP ports in LISTEN)
+State  Recv-Q Send-Q  Local Address:Port  Peer Address:PortProcess
+LISTEN 0      511         127.0.0.1:40167      0.0.0.0:*          
+LISTEN 0      1000   10.255.255.254:53         0.0.0.0:*          
+LISTEN 0      511         127.0.0.1:56668      0.0.0.0:*          
+LISTEN 0      511         127.0.0.1:39625      0.0.0.0:*          
+LISTEN 0      511           0.0.0.0:80         0.0.0.0:*          
+LISTEN 0      4096       127.0.0.54:53         0.0.0.0:*          
+LISTEN 0      4096    127.0.0.53%lo:53         0.0.0.0:*          
+LISTEN 0      511              [::]:80            [::]:*          
+
+$ ss -tn state established
+Recv-Q Send-Q Local Address:Port  Peer Address:Port Process
+0      0          127.0.0.1:40167    127.0.0.1:32770       
+0      0          127.0.0.1:56668    127.0.0.1:34386       
+0      0          127.0.0.1:34386    127.0.0.1:56668       
+0      0          127.0.0.1:32770    127.0.0.1:40167       
+0      0          127.0.0.1:40167    127.0.0.1:60986       
+0      0          127.0.0.1:60986    127.0.0.1:40167       
+
+$ sudo ss -tlnp | grep -E ":(80|443) "
+LISTEN 0      511           0.0.0.0:80         0.0.0.0:*    users:(("nginx",pid=214,fd=5),("nginx",pid=213,fd=5),("nginx",pid=212,fd=5),("nginx",pid=211,fd=5),("nginx",pid=210,fd=5),("nginx",pid=209,fd=5),("nginx",pid=208,fd=5),("nginx",pid=207,fd=5),("nginx",pid=205,fd=5))
+LISTEN 0      511              [::]:80            [::]:*    users:(("nginx",pid=214,fd=6),("nginx",pid=213,fd=6),("nginx",pid=212,fd=6),("nginx",pid=211,fd=6),("nginx",pid=210,fd=6),("nginx",pid=209,fd=6),("nginx",pid=208,fd=6),("nginx",pid=207,fd=6),("nginx",pid=205,fd=6))
+Nothing is listening on port 443.

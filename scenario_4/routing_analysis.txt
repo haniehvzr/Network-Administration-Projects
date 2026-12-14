@@ -1,0 +1,24 @@
+$ ip route show
+default via 172.22.160.1 dev eth0 proto kernel 
+172.22.160.0/20 dev eth0 proto kernel scope link src 172.22.166.88 
+
+$ sudo traceroute -I 8.8.8.8
+traceroute to 8.8.8.8 (8.8.8.8), 30 hops max, 60 byte packets
+ 1  172.22.160.1 (172.22.160.1)  1.145 ms  1.199 ms *
+ 2  * * *
+ 3  * * *
+ 4  * * *
+ 5  * * *
+ 6  * * *
+ 7  * * *
+ 8  * * *
+ 9  peering-85.132.90.169.az-ix.net (85.132.90.169)  32.893 ms  32.892 ms  32.943 ms
+10  * * *
+11  72.14.203.212 (72.14.203.212)  78.007 ms  81.396 ms *
+12  142.251.244.71 (142.251.244.71)  69.479 ms  69.476 ms  71.009 ms
+13  142.251.61.243 (142.251.61.243)  71.853 ms  73.927 ms  73.882 ms
+14  dns.google (8.8.8.8)  77.814 ms  77.445 ms  80.233 ms
+
+Note: if a hop shows * * *, that router did not reply to the probe.
+
+Router: A router connects different networks. It uses its routing table to choose the next hop and forward packets to the destination.

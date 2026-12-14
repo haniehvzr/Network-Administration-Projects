@@ -1,0 +1,40 @@
+Lab note: there is no real server at 192.168.1.10, so I added this IP to the loopback interface:
+sudo ip addr add 192.168.1.10/32 dev lo
+
+$ ping -c 4 app.local
+PING app.local (192.168.1.10) 56(84) bytes of data.
+64 bytes from app.local (192.168.1.10): icmp_seq=1 ttl=64 time=0.201 ms
+64 bytes from app.local (192.168.1.10): icmp_seq=2 ttl=64 time=0.075 ms
+64 bytes from app.local (192.168.1.10): icmp_seq=3 ttl=64 time=0.026 ms
+64 bytes from app.local (192.168.1.10): icmp_seq=4 ttl=64 time=0.058 ms
+
+--- app.local ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3064ms
+rtt min/avg/max/mdev = 0.026/0.090/0.201/0.066 ms
+
+$ nslookup google.com
+Server:		1.1.1.1
+Address:	1.1.1.1#53
+
+Non-authoritative answer:
+Name:	google.com
+Address: 142.250.102.101
+Name:	google.com
+Address: 142.250.102.102
+Name:	google.com
+Address: 142.250.102.139
+Name:	google.com
+Address: 142.250.102.138
+Name:	google.com
+Address: 142.250.102.100
+Name:	google.com
+Address: 142.250.102.113
+Name:	google.com
+Address: 2a00:1450:4025:402::8a
+Name:	google.com
+Address: 2a00:1450:4025:402::64
+Name:	google.com
+Address: 2a00:1450:4025:402::71
+Name:	google.com
+Address: 2a00:1450:4025:402::66
+

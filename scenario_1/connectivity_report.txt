@@ -1,0 +1,32 @@
+Ping 8.8.8.8 (5 packets):
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=113 time=77.5 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=113 time=76.5 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=113 time=75.8 ms
+64 bytes from 8.8.8.8: icmp_seq=4 ttl=113 time=77.2 ms
+64 bytes from 8.8.8.8: icmp_seq=5 ttl=113 time=76.5 ms
+
+--- 8.8.8.8 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4003ms
+rtt min/avg/max/mdev = 75.836/76.701/77.490/0.575 ms
+
+Ping google.com (5 packets):
+PING google.com (142.250.202.206) 56(84) bytes of data.
+64 bytes from lcmcta-aj-in-f14.1e100.net (142.250.202.206): icmp_seq=1 ttl=108 time=197 ms
+64 bytes from lcmcta-aj-in-f14.1e100.net (142.250.202.206): icmp_seq=2 ttl=108 time=197 ms
+64 bytes from lcmcta-aj-in-f14.1e100.net (142.250.202.206): icmp_seq=3 ttl=108 time=201 ms
+64 bytes from lcmcta-aj-in-f14.1e100.net (142.250.202.206): icmp_seq=4 ttl=108 time=200 ms
+64 bytes from lcmcta-aj-in-f14.1e100.net (142.250.202.206): icmp_seq=5 ttl=108 time=198 ms
+
+--- google.com ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4006ms
+rtt min/avg/max/mdev = 197.188/198.425/200.622/1.396 ms
+
+DNS resolution for github.com:
+Server:		10.255.255.254
+Address:	10.255.255.254#53
+
+Non-authoritative answer:
+Name:	github.com
+Address: 140.82.121.4
+

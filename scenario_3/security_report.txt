@@ -1,0 +1,8 @@
+1. IPs with more than 100 connections:
+None found
+
+2. Failed SSH logins:
+None found
+
+3. IPs connected to unusual ports (above 10000):
+127.0.0.1
